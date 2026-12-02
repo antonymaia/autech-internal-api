@@ -22,5 +22,11 @@ services:
       # Chaves dos consumidores sem login (cabecalho X-API-Key): vem do .env ao lado deste arquivo
       # (API_CHAVES=nuvem:<chave>,app-local:<chave>, cada chave com openssl rand -hex 32)
       - API_CHAVES=${API_CHAVES:-}
+      # Envio de WhatsApp: vem do .env ao lado deste arquivo. Sem WHATSAPP_PROVEDOR, usa a Evolution API antiga.
+      # (WHATSAPP_PROVEDOR=evolution-go, WHATSAPP_EVOLUTION_GO_BASE_URL=https://evolution-go.autech.net.br,
+      #  WHATSAPP_EVOLUTION_GO_INSTANCE_TOKEN=<token da instancia>)
+      - WHATSAPP_PROVEDOR=${WHATSAPP_PROVEDOR:-evolution}
+      - WHATSAPP_EVOLUTION_GO_BASE_URL=${WHATSAPP_EVOLUTION_GO_BASE_URL:-}
+      - WHATSAPP_EVOLUTION_GO_INSTANCE_TOKEN=${WHATSAPP_EVOLUTION_GO_INSTANCE_TOKEN:-}
     volumes:
       - /var/www/downloads:/downloads
