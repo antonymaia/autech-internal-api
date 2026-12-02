@@ -12,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,7 +42,18 @@ public class WhatsAppService {
 
    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
    private static final DateTimeFormatter FORMATTER_DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-   private static final RestTemplate restTemplate = new RestTemplate();
+   /**
+    * Timeouts menores que o do nginx (60s): sem eles uma Evolution API lenta segura a requisicao ate o
+    * gateway responder 504 sem cabecalho CORS, e o painel ve erro de CORS em vez de "Mensagem nao enviada".
+    */
+   private static final RestTemplate restTemplate = criarRestTemplate();
+
+   private static RestTemplate criarRestTemplate() {
+      SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+      factory.setConnectTimeout(10_000);
+      factory.setReadTimeout(30_000);
+      return new RestTemplate(factory);
+   }
    private static final ZoneId BRASIL = ZoneId.of("America/Sao_Paulo");
    /** Estados que o envio manual (e a cobranca em lote) considera pendentes. */
    private static final List<Integer> ESTADOS_COBRANCA_MANUAL =
