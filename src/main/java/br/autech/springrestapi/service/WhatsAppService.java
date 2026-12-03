@@ -12,6 +12,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,7 +42,18 @@ public class WhatsAppService {
 
    private static final DateTimeFormatter FORMATTER = DateTimeFormatter.ofPattern("dd/MM/yyyy");
    private static final DateTimeFormatter FORMATTER_DATA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-   private static final RestTemplate restTemplate = new RestTemplate();
+   /**
+    * Timeouts menores que o do nginx (60s): sem eles uma Evolution API lenta segura a requisicao ate o
+    * gateway responder 504 sem cabecalho CORS, e o painel ve erro de CORS em vez de "Mensagem nao enviada".
+    */
+   private static final RestTemplate restTemplate = criarRestTemplate();
+
+   private static RestTemplate criarRestTemplate() {
+      SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+      factory.setConnectTimeout(10_000);
+      factory.setReadTimeout(30_000);
+      return new RestTemplate(factory);
+   }
    private static final ZoneId BRASIL = ZoneId.of("America/Sao_Paulo");
    /** Estados que o envio manual (e a cobranca em lote) considera pendentes. */
    private static final List<Integer> ESTADOS_COBRANCA_MANUAL =
@@ -50,12 +62,20 @@ public class WhatsAppService {
    /** Cobranca em lote: fatura vencendo amanha, vencendo hoje ou ja vencida. */
    public enum TipoCobrancaLote { AMANHA, HOJE, VENCIDA }
 
+   /** Provedor do envio: "evolution" (Evolution API, Node) ou "evolution-go" (Evolution GO). */
+   @Value("${whatsapp.provedor:evolution}")
+   private String provedor;
    @Value("${whatsapp.evolution.base-url:}")
    private String baseUrl;
    @Value("${whatsapp.evolution.instance.name:}")
    private String instance;
    @Value("${whatsapp.evolution.api-key:}")
    private String apiKey;
+   @Value("${whatsapp.evolution-go.base-url:}")
+   private String goBaseUrl;
+   /** Na Evolution GO o envio e autenticado pelo token da instancia, nao pela chave global. */
+   @Value("${whatsapp.evolution-go.instance-token:}")
+   private String goInstanceToken;
    @Value("${portal.url:https://pagar.autech.net.br}")
    private String portalUrl;
    @Value("${whatsapp.aviso-pagamento.telefones:}")
@@ -359,12 +379,18 @@ public class WhatsAppService {
       }
    }
 
+   /** As duas APIs recebem o mesmo corpo ({number, text}); mudam a URL e a chave do cabecalho apikey. */
    private ResponseEntity<String> doSend(String telefone, String mensagem) {
-      String url = baseUrl + "/message/sendText/" + instance;
-
+      String url;
       HttpHeaders headers = new HttpHeaders();
       headers.setContentType(MediaType.APPLICATION_JSON);
-      headers.set("apikey", apiKey);
+      if (usaEvolutionGo()) {
+         url = semBarraNoFim(goBaseUrl) + "/send/text";
+         headers.set("apikey", goInstanceToken);
+      } else {
+         url = semBarraNoFim(baseUrl) + "/message/sendText/" + instance;
+         headers.set("apikey", apiKey);
+      }
 
       Map<String, Object> payload = new LinkedHashMap<>();
       payload.put("number", telefone);
@@ -373,10 +399,23 @@ public class WhatsAppService {
       return restTemplate.postForEntity(url, new HttpEntity<>(payload, headers), String.class);
    }
 
+   private boolean usaEvolutionGo() {
+      return "evolution-go".equalsIgnoreCase(provedor == null ? "" : provedor.trim());
+   }
+
+   private static String semBarraNoFim(String url) {
+      return url.endsWith("/") ? url.substring(0, url.length() - 1) : url;
+   }
+
    private boolean isConfigurado() {
-      return baseUrl != null && !baseUrl.isBlank()
-         && instance != null && !instance.isBlank()
-         && apiKey != null && !apiKey.isBlank();
+      if (usaEvolutionGo()) {
+         return preenchido(goBaseUrl) && preenchido(goInstanceToken);
+      }
+      return preenchido(baseUrl) && preenchido(instance) && preenchido(apiKey);
+   }
+
+   private static boolean preenchido(String valor) {
+      return valor != null && !valor.isBlank();
    }
 
    private String normalizarTelefone(String telefone) {
