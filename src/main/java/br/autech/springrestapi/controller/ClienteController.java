@@ -7,6 +7,9 @@ import br.autech.springrestapi.model.Cliente;
 import br.autech.springrestapi.dtos.ClienteDevedorDTO;
 import br.autech.springrestapi.service.ClienteService;
 import br.autech.springrestapi.service.FaturaService;
+import br.autech.springrestapi.service.ProvisionamentoNuvemService;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.springframework.beans.BeanUtils;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
@@ -25,9 +28,13 @@ public class ClienteController {
 
     private final FaturaService faturaService;
 
-    public ClienteController(ClienteService clienteService, FaturaService faturaService) {
+    private final ProvisionamentoNuvemService provisionamentoNuvemService;
+
+    public ClienteController(ClienteService clienteService, FaturaService faturaService,
+                             ProvisionamentoNuvemService provisionamentoNuvemService) {
         this.clienteService = clienteService;
         this.faturaService = faturaService;
+        this.provisionamentoNuvemService = provisionamentoNuvemService;
     }
 
     @RequestMapping(method = RequestMethod.GET)
@@ -51,6 +58,16 @@ public class ClienteController {
     @GetMapping("/nuvem")
     public ResponseEntity<List<ClienteNuvemDTO>> listarClientesNuvem(){
         return ResponseEntity.ok().body(clienteService.listarClientesNuvem());
+    }
+
+    @PostMapping("/{cnpjCpf}/nuvem/provisionar")
+    public ResponseEntity<JsonNode> provisionarNuvem(@PathVariable String cnpjCpf, @RequestBody ObjectNode empresa){
+        return provisionamentoNuvemService.provisionar(cnpjCpf, empresa);
+    }
+
+    @GetMapping("/{cnpjCpf}/nuvem/provisionamento")
+    public ResponseEntity<JsonNode> situacaoProvisionamentoNuvem(@PathVariable String cnpjCpf){
+        return provisionamentoNuvemService.situacao(cnpjCpf);
     }
 
     @RequestMapping(value = "/search", method = RequestMethod.GET)

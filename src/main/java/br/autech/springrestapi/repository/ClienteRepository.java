@@ -6,9 +6,11 @@ import br.autech.springrestapi.model.Cliente;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 import java.util.Collection;
@@ -255,4 +257,9 @@ public interface ClienteRepository extends JpaRepository<Cliente, String> {
    @Query(value = "SELECT SUM(a.valor_total) FROM Assinatura a WHERE a.cliente.ativo = 'S' " +
       " AND a.status = br.autech.springrestapi.model.enums.StatusAssinatura.ATIVA ")
    BigDecimal getTotalIncome();
+
+   @Transactional
+   @Modifying
+   @Query("UPDATE Cliente c SET c.clienteNuvem = 'S' WHERE c.cnpjCpf = :cnpjCpf AND c.clienteNuvem <> 'S'")
+   int marcarClienteNuvem(@Param("cnpjCpf") String cnpjCpf);
 }
