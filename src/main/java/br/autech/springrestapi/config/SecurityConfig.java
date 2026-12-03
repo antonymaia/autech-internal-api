@@ -51,6 +51,7 @@ public class SecurityConfig {
                 .antMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .antMatchers(HttpMethod.GET, "/cliente/nuvem").hasAuthority(ApiKeyFilter.API_EXTERNA)
                 .antMatchers("/cliente/*/nuvem/**").authenticated()
+                .antMatchers("/email/**").hasAuthority(ApiKeyFilter.API_EXTERNA)
                 .antMatchers("/downloads/**").hasAuthority(TokenFilter.PUBLICAR_DOWNLOADS)
                 .antMatchers("/execucoes-tarefa/**", "/logs/**").hasAuthority(TokenFilter.VER_EXECUCOES)
                 .anyRequest().permitAll();
