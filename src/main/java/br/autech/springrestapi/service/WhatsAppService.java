@@ -320,15 +320,17 @@ public class WhatsAppService {
 
    private String montarMensagemPagamento(PagamentoConfirmadoEvent evento, String valor) {
       String nome = evento.getNomeCliente() != null ? evento.getNomeCliente() : "sem nome";
-      String titulo = evento.getOrigem() == PagamentoConfirmadoEvent.Origem.MANUAL
-         ? "📝 *Pagamento informado manualmente*"
-         : "✅ *Pagamento recebido pelo Mercado Pago*";
-      String origem = evento.getOrigem() == PagamentoConfirmadoEvent.Origem.MANUAL
-         ? "Baixa manual"
-         : "Mercado Pago";
-      return titulo + "\n\n"
+      String responsavel = evento.getNomeResponsavel() == null || evento.getNomeResponsavel().isBlank()
+         ? "não informado"
+         : evento.getNomeResponsavel();
+      boolean manual = evento.getOrigem() == PagamentoConfirmadoEvent.Origem.MANUAL;
+      String origem = manual ? "Baixa manual" : "Mercado Pago";
+      // A baixa manual e sempre do PIX recebido na conta do Bradesco.
+      String forma = manual ? "PIX BRADESCO" : evento.getFormaPagamento();
+      return "✅ *Pagamento Recebido*\n\n"
          + "🏦 Origem: *" + origem + "*\n"
-         + "💳 Forma: *" + evento.getFormaPagamento() + "*\n"
+         + "💳 Forma: *" + forma + "*\n"
+         + "🙋 Responsável: *" + responsavel + "*\n"
          + "👤 Cliente: *" + nome + "*\n"
          + "🪪 CPF/CNPJ: " + evento.getCnpjCpf() + "\n"
          + "🧾 Fatura: *" + evento.getFaturaId() + "*\n"
