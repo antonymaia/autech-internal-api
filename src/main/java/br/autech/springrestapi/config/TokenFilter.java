@@ -30,6 +30,8 @@ public class TokenFilter extends OncePerRequestFilter {
 
     public static final String PUBLICAR_DOWNLOADS = "PUBLICAR_DOWNLOADS";
     public static final String VER_EXECUCOES = "VER_EXECUCOES";
+    /** Qualquer colaborador logado, sem permissão especial. */
+    public static final String COLABORADOR = "COLABORADOR";
 
     private final TokenService tokenService;
 
@@ -41,6 +43,7 @@ public class TokenFilter extends OncePerRequestFilter {
             Claims claims = tokenService.validar(cabecalho.substring(7));
             if (claims != null) {
                 List<GrantedAuthority> permissoes = new ArrayList<>();
+                permissoes.add(new SimpleGrantedAuthority(COLABORADOR));
                 if (Boolean.TRUE.equals(claims.get("publicar", Boolean.class))) {
                     permissoes.add(new SimpleGrantedAuthority(PUBLICAR_DOWNLOADS));
                 }
