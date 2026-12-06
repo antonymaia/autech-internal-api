@@ -54,6 +54,8 @@ public class SecurityConfig {
                 .antMatchers("/email/**").hasAuthority(ApiKeyFilter.API_EXTERNA)
                 .antMatchers("/downloads/**").hasAuthority(TokenFilter.PUBLICAR_DOWNLOADS)
                 .antMatchers("/execucoes-tarefa/**", "/logs/**").hasAuthority(TokenFilter.VER_EXECUCOES)
+                // mvcMatchers: cobre também "/pagamento/recebidos/", que o Spring MVC aceita e o antMatchers deixaria passar.
+                .mvcMatchers(HttpMethod.GET, "/pagamento/recebidos").hasAuthority(TokenFilter.COLABORADOR)
                 .anyRequest().permitAll();
 
         return http.build();
