@@ -303,19 +303,16 @@ public class WhatsAppService {
    }
 
    private String montarMensagemConfirmacaoCliente(PagamentoConfirmadoEvent evento, String valor) {
-      String nome = evento.getNomeResponsavel();
-      if (nome == null || nome.isBlank()) nome = evento.getNomeCliente();
-      String saudacao = nome == null || nome.isBlank() ? "Olá! 👋" : "Olá, " + nome + "! 👋";
-
+      // Só fala do bloqueio quando ele continua: ainda há outra fatura em atraso.
       String bloqueio = evento.isClienteBloqueado()
          ? "⚠️ Seu sistema continua bloqueado porque ainda há outra fatura em atraso. "
-            + "Ele será desbloqueado automaticamente após o pagamento."
-         : "Caso seu sistema esteja bloqueado, ele será desbloqueado automaticamente.";
+            + "Ele será desbloqueado automaticamente após o pagamento.\n\n"
+         : "";
 
-      return saudacao + "\n\n"
-         + "✅ Recebemos o pagamento da sua fatura *AUTECH*.\n\n"
+      return "*Pagamento Recebido* ✅\n\n"
+         + "Recebemos o pagamento da sua fatura *AUTECH*.\n\n"
          + "💰 Valor: *" + valor + "*\n\n"
-         + bloqueio + "\n\n"
+         + bloqueio
          + "Obrigado! Dúvidas? Entre em contato conosco. 😊";
    }
 

@@ -158,7 +158,7 @@ class WhatsAppServiceAvisoPagamentoTest {
 
         for (String telefone : List.of(TELEFONE_1, TELEFONE_2)) {
             String interno = corpoPara(telefone);
-            assertTrue(interno.contains("Pagamento recebido pelo Mercado Pago"), interno);
+            assertTrue(interno.contains("*Pagamento Recebido*"), interno);
             assertTrue(interno.contains("Origem: *Mercado Pago*"), interno);
             assertTrue(interno.contains("Forma: *PIX*"), interno);
             assertTrue(interno.contains("Mercado Bom Preco"), interno);
@@ -169,10 +169,11 @@ class WhatsAppServiceAvisoPagamentoTest {
         }
 
         String cliente = corpoPara(TELEFONE_CLIENTE);
-        assertTrue(cliente.contains("Maria"), cliente);
+        assertTrue(cliente.contains("\"text\":\"*Pagamento Recebido* ✅"), cliente);
+        assertFalse(cliente.contains("Olá"), cliente);
         assertTrue(cliente.contains("Recebemos o pagamento"), cliente);
         assertTrue(cliente.contains("R$ 135,90"), cliente);
-        assertTrue(cliente.contains("Caso seu sistema esteja bloqueado"), cliente);
+        assertFalse(cliente.contains("bloquead"), cliente);
         assertFalse(cliente.contains("Pago em"), cliente);
         assertFalse(cliente.contains("02/11/2026"), cliente);
     }
@@ -187,9 +188,9 @@ class WhatsAppServiceAvisoPagamentoTest {
         assertEquals(3, enviados.size());
         for (String telefone : List.of(TELEFONE_1, TELEFONE_2)) {
             String interno = corpoPara(telefone);
-            assertTrue(interno.contains("Pagamento informado manualmente"), interno);
             assertTrue(interno.contains("Origem: *Baixa manual*"), interno);
-            assertTrue(interno.contains("Forma: *Dinheiro*"), interno);
+            // A baixa manual é sempre do PIX recebido no Bradesco.
+            assertTrue(interno.contains("Forma: *PIX BRADESCO*"), interno);
             assertFalse(interno.contains("Mercado Pago"), interno);
         }
 
@@ -204,14 +205,6 @@ class WhatsAppServiceAvisoPagamentoTest {
 
         String cliente = corpoPara(TELEFONE_CLIENTE);
         assertTrue(cliente.contains("continua bloqueado"), cliente);
-        assertFalse(cliente.contains("Caso seu sistema esteja bloqueado"), cliente);
-    }
-
-    @Test
-    void clienteSemResponsavelESaudadoPeloNome() {
-        whatsAppService.enviarAvisoPagamento(evento().nomeResponsavel(" ").build());
-
-        assertTrue(corpoPara(TELEFONE_CLIENTE).contains("Mercado Bom Preco"));
     }
 
     @Test
