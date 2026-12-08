@@ -1,5 +1,6 @@
 package br.autech.springrestapi.service;
 
+import br.autech.springrestapi.model.enums.OrigemPagamento;
 import br.autech.springrestapi.repository.FaturaRepository;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -132,7 +133,7 @@ class WhatsAppServiceAvisoPagamentoTest {
             .telefoneCliente(TELEFONE_CLIENTE)
             .valor(new BigDecimal("135.9"))
             .dataPagamento(LocalDateTime.of(2026, 11, 2, 14, 35))
-            .origem(PagamentoConfirmadoEvent.Origem.MERCADO_PAGO)
+            .origem(OrigemPagamento.MERCADO_PAGO)
             .formaPagamento("PIX");
     }
 
@@ -179,7 +180,7 @@ class WhatsAppServiceAvisoPagamentoTest {
     @Test
     void baixaManualAvisaOsNumerosComAFormaEConfirmaAoCliente() {
         whatsAppService.enviarAvisoPagamento(evento()
-            .origem(PagamentoConfirmadoEvent.Origem.MANUAL)
+            .origem(OrigemPagamento.MANUAL)
             .formaPagamento("Dinheiro")
             .build());
 

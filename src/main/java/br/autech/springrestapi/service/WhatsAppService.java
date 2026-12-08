@@ -4,6 +4,7 @@ import br.autech.springrestapi.dtos.CobrancaLoteDTO;
 import br.autech.springrestapi.model.Cliente;
 import br.autech.springrestapi.model.Fatura;
 import br.autech.springrestapi.model.enums.EstadoFatura;
+import br.autech.springrestapi.model.enums.OrigemPagamento;
 import br.autech.springrestapi.repository.FaturaRepository;
 import br.autech.springrestapi.service.exception.BadRequestException;
 import lombok.RequiredArgsConstructor;
@@ -323,7 +324,7 @@ public class WhatsAppService {
       String responsavel = evento.getNomeResponsavel() == null || evento.getNomeResponsavel().isBlank()
          ? "não informado"
          : evento.getNomeResponsavel();
-      boolean manual = evento.getOrigem() == PagamentoConfirmadoEvent.Origem.MANUAL;
+      boolean manual = evento.getOrigem() == OrigemPagamento.MANUAL;
       String origem = manual ? "Baixa manual" : "Mercado Pago";
       // A baixa manual e sempre do PIX recebido na conta do Bradesco.
       String forma = manual ? "PIX BRADESCO" : evento.getFormaPagamento();

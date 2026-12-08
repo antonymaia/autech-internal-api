@@ -1,6 +1,8 @@
 package br.autech.springrestapi.model;
 
+import br.autech.springrestapi.model.enums.OrigemPagamento;
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import lombok.*;
@@ -37,6 +39,11 @@ public class Pagamento implements Serializable {
     @JsonFormat(pattern="dd/MM/yyyy HH:mm:ss")
     @Column(name = "CREATED_AT")
     private LocalDateTime createdAt;
+    /** Quem grava é a API (baixa manual ou webhook): o valor que vier no JSON é ignorado. Null nos antigos sem origem. */
+    @JsonProperty(access = JsonProperty.Access.READ_ONLY)
+    @Enumerated(EnumType.STRING)
+    @Column(name = "ORIGEM")
+    private OrigemPagamento origem;
 
     @Override
     public boolean equals(Object o) {

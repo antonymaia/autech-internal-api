@@ -8,6 +8,7 @@ import br.autech.springrestapi.model.PagamentoCartaoCredito;
 import br.autech.springrestapi.model.PagamentoCartaoDebito;
 import br.autech.springrestapi.model.PagamentoDinheiro;
 import br.autech.springrestapi.model.PagamentoPix;
+import br.autech.springrestapi.model.enums.OrigemPagamento;
 import lombok.Builder;
 import lombok.Getter;
 
@@ -22,13 +23,6 @@ import java.time.LocalDateTime;
 @Builder
 public class PagamentoConfirmadoEvent {
 
-    public enum Origem {
-        /** Webhook do Mercado Pago confirmou o PIX. */
-        MERCADO_PAGO,
-        /** Pagamento informado por um colaborador em POST /faturas/{id}/pagamento. */
-        MANUAL
-    }
-
     private final Long faturaId;
     private final String cnpjCpf;
     private final String nomeCliente;
@@ -38,17 +32,17 @@ public class PagamentoConfirmadoEvent {
     private final boolean clienteBloqueado;
     private final BigDecimal valor;
     private final LocalDateTime dataPagamento;
-    private final Origem origem;
+    private final OrigemPagamento origem;
     /** Ex.: "PIX", "Dinheiro", "Cartão de crédito". */
     private final String formaPagamento;
 
     /** Monta o evento a partir da fatura ja baixada (chamar depois do desbloqueio). */
-    public static PagamentoConfirmadoEvent de(Fatura fatura, Pagamento pagamento, Origem origem) {
+    public static PagamentoConfirmadoEvent de(Fatura fatura, Pagamento pagamento) {
         PagamentoConfirmadoEventBuilder evento = builder()
             .faturaId(fatura.getId())
             .valor(pagamento.getValorPagamento())
             .dataPagamento(fatura.getDataPagamento())
-            .origem(origem)
+            .origem(pagamento.getOrigem())
             .formaPagamento(descreverForma(pagamento));
 
         Cliente cliente = fatura.getCliente();

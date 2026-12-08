@@ -4,6 +4,7 @@ import br.autech.springrestapi.model.Cliente;
 import br.autech.springrestapi.model.Fatura;
 import br.autech.springrestapi.model.PagamentoDinheiro;
 import br.autech.springrestapi.model.enums.EstadoFatura;
+import br.autech.springrestapi.model.enums.OrigemPagamento;
 import br.autech.springrestapi.repository.FaturaRepository;
 import br.autech.springrestapi.repository.PagamentoFaturaRepository;
 import br.autech.springrestapi.repository.PagamentoRepository;
@@ -78,7 +79,7 @@ class FaturaServicePagamentoManualTest {
         ArgumentCaptor<PagamentoConfirmadoEvent> captor = ArgumentCaptor.forClass(PagamentoConfirmadoEvent.class);
         verify(eventPublisher).publishEvent(captor.capture());
         PagamentoConfirmadoEvent evento = captor.getValue();
-        assertEquals(PagamentoConfirmadoEvent.Origem.MANUAL, evento.getOrigem());
+        assertEquals(OrigemPagamento.MANUAL, evento.getOrigem());
         assertEquals("Dinheiro", evento.getFormaPagamento());
         assertEquals(42L, evento.getFaturaId());
         assertEquals("Mercado Bom Preco", evento.getNomeCliente());
