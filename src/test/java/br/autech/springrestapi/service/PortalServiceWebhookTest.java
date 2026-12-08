@@ -3,6 +3,7 @@ package br.autech.springrestapi.service;
 import br.autech.springrestapi.model.Cliente;
 import br.autech.springrestapi.model.Fatura;
 import br.autech.springrestapi.model.enums.EstadoFatura;
+import br.autech.springrestapi.model.enums.OrigemPagamento;
 import br.autech.springrestapi.repository.FaturaRepository;
 import br.autech.springrestapi.repository.PagamentoFaturaRepository;
 import br.autech.springrestapi.repository.PagamentoRepository;
@@ -91,7 +92,7 @@ class PortalServiceWebhookTest {
         assertEquals("81977776666", evento.getTelefoneCliente());
         assertEquals(new BigDecimal("135.90"), evento.getValor());
         assertNotNull(evento.getDataPagamento());
-        assertEquals(PagamentoConfirmadoEvent.Origem.MERCADO_PAGO, evento.getOrigem());
+        assertEquals(OrigemPagamento.MERCADO_PAGO, evento.getOrigem());
         assertEquals("PIX", evento.getFormaPagamento());
     }
 

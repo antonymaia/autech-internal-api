@@ -6,6 +6,7 @@ import br.autech.springrestapi.dtos.portal.FaturaPortalDTO;
 import br.autech.springrestapi.dtos.portal.PagamentoPixResponse;
 import br.autech.springrestapi.model.*;
 import br.autech.springrestapi.model.enums.EstadoFatura;
+import br.autech.springrestapi.model.enums.OrigemPagamento;
 import br.autech.springrestapi.repository.FaturaRepository;
 import br.autech.springrestapi.repository.PagamentoFaturaRepository;
 import br.autech.springrestapi.repository.PagamentoRepository;
@@ -222,6 +223,7 @@ public class PortalService {
         PagamentoPix pagamentoPix = new PagamentoPix();
         pagamentoPix.setValorPagamento(valor);
         pagamentoPix.setCreatedAt(LocalDateTime.now());
+        pagamentoPix.setOrigem(OrigemPagamento.MERCADO_PAGO);
         Pagamento pagSalvo = pagamentoRepository.save(pagamentoPix);
 
         PagamentoFaturaId pfId = new PagamentoFaturaId(pagSalvo, fatura);
@@ -237,7 +239,7 @@ public class PortalService {
         faturaService.desbloquearSeQuitado(fatura.getCliente());
 
         eventPublisher.publishEvent(
-                PagamentoConfirmadoEvent.de(fatura, pagSalvo, PagamentoConfirmadoEvent.Origem.MERCADO_PAGO));
+                PagamentoConfirmadoEvent.de(fatura, pagSalvo));
     }
 
     // ---------- helpers ----------

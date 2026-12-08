@@ -1,6 +1,7 @@
 package br.autech.springrestapi.dtos;
 
 import br.autech.springrestapi.model.Pagamento;
+import br.autech.springrestapi.model.enums.OrigemPagamento;
 import br.autech.springrestapi.model.enums.TipoPagamento;
 import lombok.Getter;
 
@@ -14,7 +15,7 @@ public class PagamentoRecebidoDTO {
     private final Long id;
     private final LocalDateTime dataHora;
     private final BigDecimal valor;
-    /** Descrição do TipoPagamento; null se o pagamento não tiver subtipo. */
+    /** Descrição do TipoPagamento (o PIX com a conta: Bradesco ou Mercado Pago); null se não tiver subtipo. */
     private final String forma;
     private final Long faturaId;
     private final LocalDate vencimentoFatura;
@@ -26,11 +27,20 @@ public class PagamentoRecebidoDTO {
         this.id = pagamento.getId();
         this.dataHora = pagamento.getCreatedAt();
         this.valor = pagamento.getValorPagamento();
-        TipoPagamento tipo = TipoPagamento.de(pagamento);
-        this.forma = tipo == null ? null : tipo.getDescricao();
+        this.forma = descreverForma(pagamento);
         this.faturaId = faturaId;
         this.vencimentoFatura = vencimentoFatura;
         this.cnpjCpf = cnpjCpf;
         this.nomeCliente = nomeCliente;
+    }
+
+    /** O PIX diz a conta onde caiu: a baixa manual é o PIX do Bradesco; o webhook, o do Mercado Pago. */
+    private static String descreverForma(Pagamento pagamento) {
+        TipoPagamento tipo = TipoPagamento.de(pagamento);
+        if (tipo == null) return null;
+        if (tipo == TipoPagamento.PIX && pagamento.getOrigem() != null) {
+            return pagamento.getOrigem() == OrigemPagamento.MANUAL ? "Pix - Bradesco" : "Pix - Mercado Livre";
+        }
+        return tipo.getDescricao();
     }
 }

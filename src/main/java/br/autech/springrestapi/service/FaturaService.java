@@ -5,6 +5,7 @@ import br.autech.springrestapi.dtos.ClienteDevedorDTO;
 import br.autech.springrestapi.dtos.GerarFaturaResponse;
 import br.autech.springrestapi.model.*;
 import br.autech.springrestapi.model.enums.EstadoFatura;
+import br.autech.springrestapi.model.enums.OrigemPagamento;
 import br.autech.springrestapi.model.enums.StatusAssinatura;
 import br.autech.springrestapi.model.enums.TarefaAgendada;
 import br.autech.springrestapi.model.enums.TipoOcorrenciaExecucao;
@@ -548,6 +549,7 @@ public class FaturaService {
       }
 
       pagamento.setCreatedAt(LocalDateTime.now());
+      pagamento.setOrigem(OrigemPagamento.MANUAL);
       pagamento = pagamentoRepository.save(pagamento);
 
       PagamentoFaturaId pagamentoFaturaId = new PagamentoFaturaId(pagamento, fatura);
@@ -561,7 +563,7 @@ public class FaturaService {
       desbloquearSeQuitado(fatura.getCliente());
 
       eventPublisher.publishEvent(
-         PagamentoConfirmadoEvent.de(fatura, pagamento, PagamentoConfirmadoEvent.Origem.MANUAL));
+         PagamentoConfirmadoEvent.de(fatura, pagamento));
       return fatura;
    }
 
