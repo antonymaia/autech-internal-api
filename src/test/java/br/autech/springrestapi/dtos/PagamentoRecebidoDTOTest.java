@@ -28,8 +28,8 @@ class PagamentoRecebidoDTOTest {
     }
 
     @Test
-    void pixDoWebhookEhDoMercadoLivre() {
-        assertEquals("Pix - Mercado Livre", forma(pix(OrigemPagamento.MERCADO_PAGO)));
+    void pixDoWebhookEhDoMercadoPago() {
+        assertEquals("Pix - Mercado Pago", forma(pix(OrigemPagamento.MERCADO_PAGO)));
     }
 
     @Test

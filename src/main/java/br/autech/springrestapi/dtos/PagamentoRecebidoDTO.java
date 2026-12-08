@@ -39,7 +39,7 @@ public class PagamentoRecebidoDTO {
         TipoPagamento tipo = TipoPagamento.de(pagamento);
         if (tipo == null) return null;
         if (tipo == TipoPagamento.PIX && pagamento.getOrigem() != null) {
-            return pagamento.getOrigem() == OrigemPagamento.MANUAL ? "Pix - Bradesco" : "Pix - Mercado Livre";
+            return pagamento.getOrigem() == OrigemPagamento.MANUAL ? "Pix - Bradesco" : "Pix - Mercado Pago";
         }
         return tipo.getDescricao();
     }
