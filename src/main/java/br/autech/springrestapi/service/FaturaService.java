@@ -77,7 +77,7 @@ public class FaturaService {
    private final ApplicationEventPublisher eventPublisher;
 
    public static final int DIAS_FECHAMENTO = 3;
-   public static final int DIAS_BLOQUEIO = 10;
+   public static final int DIAS_BLOQUEIO = 8;
    private static final List<Integer> ESTADOS_PENDENTES =
       List.of(EstadoFatura.FECHADA.getCod(), EstadoFatura.VENCIDA.getCod());
    private static final ZoneId BRASIL = ZoneId.of("America/Sao_Paulo");
@@ -433,7 +433,7 @@ public class FaturaService {
 
    /**
     * Bloqueia clientes com fatura nao paga ha DIAS_BLOQUEIO dias ou mais do vencimento
-    * (vencimento dia 10 -> bloqueio dia 20). A assinatura nao e suspensa para que o
+    * (vencimento dia 10 -> bloqueio dia 18). A assinatura nao e suspensa para que o
     * fechamento continue gerando as proximas faturas.
     */
    @Transactional

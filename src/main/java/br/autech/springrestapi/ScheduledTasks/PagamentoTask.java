@@ -70,11 +70,11 @@ public class PagamentoTask {
 
    @Scheduled(cron = "0 20 5 * * *")
    public void bloquearInadimplentes() {
-      log.info("[Fatura - Bloqueio D+10] Inicializando...");
+      log.info("[Fatura - Bloqueio D+" + FaturaService.DIAS_BLOQUEIO + "] Inicializando...");
       try {
          faturaService.bloquearInadimplentes();
       } catch (Exception e) {
-         log.error("[Fatura - Bloqueio D+10] Erro: {}", e.getMessage(), e);
+         log.error("[Fatura - Bloqueio D+" + FaturaService.DIAS_BLOQUEIO + "] Erro: {}", e.getMessage(), e);
       }
    }
 
