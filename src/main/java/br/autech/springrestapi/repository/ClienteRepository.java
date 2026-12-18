@@ -65,25 +65,10 @@ public interface ClienteRepository extends JpaRepository<Cliente, String> {
 
    long countByBloqueadoAndAtivo(String bloqueado, String ativo);
 
-   @Query(value = "" +
-      " SELECT new br.autech.springrestapi.dtos.ClienteDTO(" +
-      " c.cnpjCpf, " +
-      " c.razaoSocialNome," +
-      " c.nome," +
-      " c.nomeResponsavel, " +
-      " e.bairro," +
-      " e.cidade.nome," +
-      " e.cidade.estado.uf," +
-      " c.telefone, " +
-      " c.bloqueado," +
-      " c.ativo," +
-      " a.valor_total," +
-      " c.diaVencimento" +
-      ") FROM Cliente c " +
-      " LEFT JOIN c.endereco e " +
-      " LEFT JOIN c.assinatura a " +
-      " WHERE c.ativo = 'S' AND c.diaVencimento LIKE :diaVencimento ")
-   List<ClienteDTO> buscarResumoClienteAtivosPorDiaVencimento(String diaVencimento);
+   // Sem join: o fechamento so precisa da chave, e um join com endereco/cidade deixava de fora
+   // quem tem endereco sem cidade
+   @Query("SELECT c.cnpjCpf FROM Cliente c WHERE c.ativo = 'S' AND c.diaVencimento = :diaVencimento")
+   List<String> buscarCnpjCpfAtivosPorDiaVencimento(@Param("diaVencimento") String diaVencimento);
 
    @Query(value = "" +
       " SELECT new br.autech.springrestapi.dtos.ClienteDTO(" +

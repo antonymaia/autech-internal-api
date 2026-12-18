@@ -297,9 +297,9 @@ public class ClienteService {
         return clienteRepository.countByBloqueadoAndAtivo(bloqueado, "S");
     }
 
-    public List<ClienteDTO> buscarClientesAtivosPorDiaVencimento(int diaVencimento) {
+    public List<String> buscarCnpjCpfAtivosPorDiaVencimento(int diaVencimento) {
         String dia = diaVencimento < 10 ? "0" + diaVencimento : String.valueOf(diaVencimento);
-        return clienteRepository.buscarResumoClienteAtivosPorDiaVencimento(dia);
+        return clienteRepository.buscarCnpjCpfAtivosPorDiaVencimento(dia);
     }
 
 }
