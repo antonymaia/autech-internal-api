@@ -1,6 +1,5 @@
 package br.autech.springrestapi.service;
 
-import br.autech.springrestapi.dtos.ClienteDTO;
 import br.autech.springrestapi.dtos.ClienteDevedorDTO;
 import br.autech.springrestapi.dtos.GerarFaturaResponse;
 import br.autech.springrestapi.model.*;
@@ -115,7 +114,7 @@ public class FaturaService {
       LocalDate dataAlvo = hoje.plusDays(DIAS_FECHAMENTO);
 
       Set<String> clientes = new LinkedHashSet<>();
-      buscarClientesAtivosComVencimentoEm(dataAlvo).forEach(c -> clientes.add(c.getCnpjCpf()));
+      clientes.addAll(buscarClientesAtivosComVencimentoEm(dataAlvo));
       faturaRepository.findAllByEstadoAndDataVencimentoBetween(EstadoFatura.ABERTA.getCod(), hoje, dataAlvo)
          .forEach(f -> clientes.add(f.getCliente().getCnpjCpf()));
 
@@ -216,11 +215,11 @@ public class FaturaService {
     * Clientes ativos cujo vencimento cai na data informada. No ultimo dia do mes
     * inclui tambem quem vence em dias que o mes nao tem (ex.: dia 31 em novembro vence dia 30).
     */
-   private List<ClienteDTO> buscarClientesAtivosComVencimentoEm(LocalDate data) {
-      List<ClienteDTO> clientes = new ArrayList<>(clienteService.buscarClientesAtivosPorDiaVencimento(data.getDayOfMonth()));
+   private List<String> buscarClientesAtivosComVencimentoEm(LocalDate data) {
+      List<String> clientes = new ArrayList<>(clienteService.buscarCnpjCpfAtivosPorDiaVencimento(data.getDayOfMonth()));
       if (data.getDayOfMonth() == data.lengthOfMonth()) {
          for (int dia = data.getDayOfMonth() + 1; dia <= 31; dia++) {
-            clientes.addAll(clienteService.buscarClientesAtivosPorDiaVencimento(dia));
+            clientes.addAll(clienteService.buscarCnpjCpfAtivosPorDiaVencimento(dia));
          }
       }
       return clientes;
