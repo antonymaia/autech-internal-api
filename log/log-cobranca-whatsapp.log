@@ -1,1 +1,15 @@
-2026-11-09 08:17:21.333 ERROR - [1 dia antes] Falha ao enviar WhatsApp. Cliente: 38495943000105 (SN), Telefone: 5581900000000, Fatura: 134, Vencimento: 10/11/2026, Valor: R$ 170,00, Erro: 400 Bad Request: "{"status":400,"error":"Bad Request","response":{"message":[{"jid":"5581900000000@s.whatsapp.net","exists":false,"number":"5581900000000"}]}}"
+2026-11-19 11:44:29.935 WARN  - [aviso interno de pagamento] Telefone ausente ou invalido: '123'. Fatura 42 do cliente 12345678000199 paga, Valor: R$ 135,90
+2026-11-19 11:44:29.960 WARN  - [aviso interno de pagamento] Nenhum numero configurado. Fatura 42 do cliente 12345678000199 paga, Valor: R$ 135,90
+2026-11-19 11:44:29.977 ERROR - [aviso interno de pagamento] Falha ao enviar WhatsApp. Telefone: 5511988887777, Fatura: 42, Cliente: 12345678000199, Valor: R$ 135,90, Erro: I/O error on POST request for "http://evolution.test/message/sendText/instancia": evolution fora do ar; nested exception is java.io.IOException: evolution fora do ar
+2026-11-19 11:44:29.995 WARN  - [confirmacao de pagamento ao cliente] Telefone ausente ou invalido: 'null'. Fatura 42 do cliente 12345678000199 paga, Valor: R$ 135,90
+2026-11-19 11:44:30.013 WARN  - [1 dia antes] WhatsApp Evolution API nao configurada. Fatura 1 do cliente 1 (Loja) nao notificada. Vencimento: 20/11/2026, Valor: R$ 120,00
+2026-11-19 11:52:15.851 WARN  - [aviso interno de pagamento] Telefone ausente ou invalido: '123'. Fatura 42 do cliente 12345678000199 paga, Valor: R$ 135,90
+2026-11-19 11:52:15.868 WARN  - [aviso interno de pagamento] Nenhum numero configurado. Fatura 42 do cliente 12345678000199 paga, Valor: R$ 135,90
+2026-11-19 11:52:15.888 ERROR - [aviso interno de pagamento] Falha ao enviar WhatsApp. Telefone: 5511988887777, Fatura: 42, Cliente: 12345678000199, Valor: R$ 135,90, Erro: I/O error on POST request for "http://evolution.test/message/sendText/instancia": evolution fora do ar; nested exception is java.io.IOException: evolution fora do ar
+2026-11-19 11:52:15.908 WARN  - [confirmacao de pagamento ao cliente] Telefone ausente ou invalido: 'null'. Fatura 42 do cliente 12345678000199 paga, Valor: R$ 135,90
+2026-11-19 11:52:15.926 WARN  - [1 dia antes] WhatsApp Evolution API nao configurada. Fatura 1 do cliente 1 (Loja) nao notificada. Vencimento: 20/11/2026, Valor: R$ 120,00
+2026-11-19 11:55:58.691 WARN  - [aviso interno de pagamento] Telefone ausente ou invalido: '123'. Fatura 42 do cliente 12345678000199 paga, Valor: R$ 135,90
+2026-11-19 11:55:58.710 WARN  - [aviso interno de pagamento] Nenhum numero configurado. Fatura 42 do cliente 12345678000199 paga, Valor: R$ 135,90
+2026-11-19 11:55:58.734 ERROR - [aviso interno de pagamento] Falha ao enviar WhatsApp. Telefone: 5511988887777, Fatura: 42, Cliente: 12345678000199, Valor: R$ 135,90, Erro: I/O error on POST request for "http://evolution.test/message/sendText/instancia": evolution fora do ar; nested exception is java.io.IOException: evolution fora do ar
+2026-11-19 11:55:58.756 WARN  - [confirmacao de pagamento ao cliente] Telefone ausente ou invalido: 'null'. Fatura 42 do cliente 12345678000199 paga, Valor: R$ 135,90
+2026-11-19 11:55:58.776 WARN  - [1 dia antes] WhatsApp Evolution API nao configurada. Fatura 1 do cliente 1 (Loja) nao notificada. Vencimento: 20/11/2026, Valor: R$ 120,00
